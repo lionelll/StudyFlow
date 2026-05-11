@@ -1,0 +1,83 @@
+name: StudyFlow
+options:
+  bundleIdPrefix: com.lionel
+  deploymentTarget:
+    macOS: "14.0"
+  xcodeVersion: "15.0"
+  minimumXcodeGenVersion: "2.30"
+  createIntermediateGroups: true
+  defaultConfig: Debug
+
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    MACOSX_DEPLOYMENT_TARGET: "14.0"
+    CODE_SIGN_IDENTITY: "Apple Development"
+    CODE_SIGN_STYLE: Automatic
+    DEVELOPMENT_TEAM: ""
+
+targets:
+  StudyFlow:
+    type: application
+    platform: macOS
+    sources:
+      - path: StudyFlow
+        excludes:
+          - "**/.DS_Store"
+      - path: StudyFlowShared
+        excludes:
+          - "**/.DS_Store"
+    info:
+      path: StudyFlow/Resources/Info.plist
+      properties:
+        CFBundleDisplayName: StudyFlow
+        CFBundleShortVersionString: "1.0"
+        CFBundleVersion: "1"
+        LSApplicationCategoryType: "public.app-category.education"
+        LSMinimumSystemVersion: "14.0"
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.lionel.studyflow
+        CODE_SIGN_ENTITLEMENTS: StudyFlow/Resources/StudyFlow.entitlements
+        GENERATE_INFOPLIST_FILE: false
+    dependencies:
+      - target: StudyFlowWidget
+        embed: true
+    entitlements:
+      path: StudyFlow/Resources/StudyFlow.entitlements
+      properties:
+        com.apple.security.app-sandbox: true
+        com.apple.security.files.user-selected.read-write: true
+        com.apple.security.application-groups:
+          - group.com.lionel.studyflow
+
+  StudyFlowWidget:
+    type: app-extension
+    platform: macOS
+    sources:
+      - path: StudyFlowWidget
+        excludes:
+          - "**/.DS_Store"
+      - path: StudyFlowShared
+        excludes:
+          - "**/.DS_Store"
+    info:
+      path: StudyFlowWidget/Info.plist
+      properties:
+        CFBundleDisplayName: StudyFlow Widget
+        CFBundleShortVersionString: "1.0"
+        CFBundleVersion: "1"
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.lionel.studyflow.widget
+        CODE_SIGN_ENTITLEMENTS: StudyFlowWidget/StudyFlowWidget.entitlements
+        GENERATE_INFOPLIST_FILE: false
+        LD_RUNPATH_SEARCH_PATHS: "$(inherited) @executable_path/../Frameworks @executable_path/../../../../Frameworks"
+    entitlements:
+      path: StudyFlowWidget/StudyFlowWidget.entitlements
+      properties:
+        com.apple.security.app-sandbox: true
+        com.apple.security.application-groups:
+          - group.com.lionel.studyflow
